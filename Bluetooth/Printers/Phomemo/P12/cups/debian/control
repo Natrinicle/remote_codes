@@ -1,0 +1,22 @@
+Package: printer-driver-phomemo
+Source: printer-driver-phomemo
+Version: 0.3.7
+Section: text
+Priority: optional
+Architecture: all
+Depends: cups, python3, python3-pil
+Recommends: bluez, poppler-utils
+Suggests: cups-bsd, system-config-printer
+Maintainer: remote_codes pack <remote-codes@example.com>
+Description: CUPS driver for Phomemo P12 Print Master label printers
+ Userspace CUPS backend (phomemo://), filter (rastertophomemo), and
+ PPD/drv for Phomemo P12 ESC/POS GS v 0 over RFCOMM channel 1 (Print
+ Master HOME tape family).
+ .
+ Install this package as root once. An lpadmin user then creates a
+ queue. Users allowed by the CUPS print policy (lp/lpr on Debian) print
+ without root. The backend is mode 0700 and runs as root so job
+ submitters do not need the bluetooth group.
+ .
+ Framing is recovered from Print Master 5.24.1 P12Printer. Live P12
+ eject is unproven in this pack revision.

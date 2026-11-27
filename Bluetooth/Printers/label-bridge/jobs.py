@@ -36,6 +36,10 @@ def aimotech() -> ModuleType:
     return _load("encode_aimotech", "Aimotech/D30/encode_aimotech.py")
 
 
+def phomemo() -> ModuleType:
+    return _load("encode_phomemo", "Phomemo/P12/encode_phomemo.py")
+
+
 def _run_rows(rows: tuple[bytes, ...], empty, bitmap, max_run: int = 200):
     frames: list[bytes] = []
     y = 0
@@ -130,6 +134,23 @@ def build_aimotech(bitmap: Bitmap1bpp, *, copies: int = 1) -> list[bytes]:
     return frames
 
 
+def build_phomemo(bitmap: Bitmap1bpp, *, copies: int = 1) -> list[bytes]:
+    enc = phomemo()
+    pixels = _aimotech_pixels(bitmap)
+    rotated = [list(reversed(row)) for row in reversed(pixels)]
+    packed = enc.pack(rotated)
+    frames = [*enc.handshake_frames(), enc.init_cmd()]
+    for _ in range(copies):
+        frames.append(
+            enc.raster_cmd(
+                packed,
+                width_bytes=bitmap.width_bytes,
+                height=bitmap.height,
+            )
+        )
+    return frames
+
+
 def build_job(profile: Profile, bitmap: Bitmap1bpp, *, copies: int = 1) -> list[bytes]:
     if profile.key == "niimbot-b1":
         return build_niimbot(bitmap, copies=copies)
@@ -137,6 +158,8 @@ def build_job(profile: Profile, bitmap: Bitmap1bpp, *, copies: int = 1) -> list[
         return build_nelko(bitmap, copies=copies)
     if profile.key == "aimotech-d30":
         return build_aimotech(bitmap, copies=copies)
+    if profile.key == "phomemo-p12":
+        return build_phomemo(bitmap, copies=copies)
     raise KeyError(profile.key)
 
 
@@ -161,6 +184,15 @@ def self_test() -> None:
     assert aim[0] == b"\x1f\x11\x38"
     assert aim[4] == b"\x1b\x40"
     assert aim[5].startswith(b"\x1d\x76\x30\x00")
+    pho = build_phomemo(bmp96)
+    assert pho[0] == b"\x1f\x11\x38"
+    assert pho[1] == b"\x1f\x11\x11"
+    assert pho[2] == b"\x1f\x11\x12"
+    assert pho[3] == b"\x1f\x11\x09"
+    assert pho[4] == b"\x1f\x11\x13"
+    assert pho[5] == b"\x1b\x40"
+    assert pho[6].startswith(b"\x1d\x76\x30\x00")
+    assert b"\x1b\x64" not in b"".join(pho)
     im384 = Image.new("RGB", (384, 2), (255, 255, 255))
     px384 = im384.load()
     px384[0, 0] = (0, 0, 0)

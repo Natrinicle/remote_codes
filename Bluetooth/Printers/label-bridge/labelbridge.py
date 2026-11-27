@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LAN print bridge for NIIMBOT B1, Nelko P21, and Aimotech D30.
+"""LAN print bridge for NIIMBOT B1, Nelko P21, Aimotech D30, and Phomemo P12.
 
 Helpers under Bluetooth/Printers/*/encode_*.py print payloads. This
 client rasters a page, encodes those payloads, and (unless --dry-run)
@@ -120,7 +120,7 @@ def _add_printer_args(p: argparse.ArgumentParser) -> None:
         "--model",
         required=True,
         choices=sorted(PROFILES),
-        help="niimbot-b1 | nelko-p21 | aimotech-d30",
+        help="niimbot-b1 | nelko-p21 | aimotech-d30 | phomemo-p12",
     )
     p.add_argument("--address", help="BLE or Bluetooth MAC")
     p.add_argument("--spp-port", help="Windows COM port for Aimotech SPP")

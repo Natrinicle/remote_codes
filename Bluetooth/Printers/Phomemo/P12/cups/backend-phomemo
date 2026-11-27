@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""CUPS backend: phomemo://MAC → RFCOMM channel 1.
+
+Discovery (no args) lists BlueZ devices whose name looks like a
+Phomemo P12 / Print Master HOME tape printer, plus last-seen names in
+/var/cache/cups/phomemo.devices so KDE Add Printer still sees the
+P12 when it is off. A job reads ESC/POS from the filter on stdin
+(or argv[6]) and writes handshake then the job.
+encode_phomemo.py stays payload-only; this backend is the socket.
+
+Install mode 0700 owned by root so cupsd runs it as root. LPR users
+only submit jobs. Do not send TSPL. Do not invent FFE0. Do not send
+D30 ESC d 23. Frames are unproven on a live P12 this session.
+"""
+
+from __future__ import annotations
+
+import os
+import socket
+import sys
+import time
+from pathlib import Path
+
+CHANNEL = 1
+
+
+def _ensure_share_path() -> None:
+    here = Path(__file__).resolve().parent
+    for path in (here, here.parent, Path("/usr/share/printer-driver-phomemo")):
+        if path.is_dir() and str(path) not in sys.path:
+            sys.path.insert(0, str(path))
+
+
+def _load_phomemo_bt():
+    _ensure_share_path()
+    import phomemo_bt
+
+    return phomemo_bt
+
+
+def _load_encode():
+    _ensure_share_path()
+    import encode_phomemo
+
+    return encode_phomemo
+
+
+phomemo_bt = _load_phomemo_bt()
+encode_phomemo = _load_encode()
+
+
+def log(msg: str) -> None:
+    print(f"phomemo: {msg}", file=sys.stderr, flush=True)
+
+
+def discover() -> int:
+    for line in phomemo_bt.discover_lines():
+        print(line)
+    return 0
+
+
+def recv_some(sock: socket.socket, n: int, timeout: float = 1.5) -> bytes:
+    sock.settimeout(timeout)
+    buf = bytearray()
+    deadline = time.time() + timeout
+    while len(buf) < n and time.time() < deadline:
+        try:
+            chunk = sock.recv(n - len(buf))
+        except TimeoutError:
+            break
+        if not chunk:
+            break
+        buf.extend(chunk)
+    return bytes(buf)
+
+
+def read_job(argv: list[str]) -> bytes:
+    if len(argv) >= 7 and argv[6]:
+        with open(argv[6], "rb") as handle:
+            return handle.read()
+    return sys.stdin.buffer.read()
+
+
+def send_job(address: str, job: bytes) -> None:
+    if (
+        job[:8] == b"\x89PNG\r\n\x1a\n"
+        or job[:4] == b"%PDF"
+        or job[:4]
+        in (
+            b"RaS2",
+            b"RaS3",
+            b"RaSt",
+        )
+    ):
+        raise RuntimeError(
+            "got raster/PDF/PNG; install Phomemo_P12.ppd so rastertophomemo runs"
+        )
+    if b"BITMAP" in job and b"PRINT" in job:
+        raise RuntimeError("stdin looks like TSPL; P12 wants GS v 0, not SIZE/GAP")
+    if not job.startswith(encode_phomemo.CMD_INIT):
+        raise RuntimeError("stdin is not an ESC @ / GS v 0 job")
+    if encode_phomemo.CMD_GS_V0 not in job:
+        raise RuntimeError("stdin missing GS v 0 raster")
+    if b"\x1b\x64" in job:
+        raise RuntimeError("stdin has ESC d; P12Printer.k1 sends no feed")
+    sock = socket.socket(socket.AF_BLUETOOTH, socket.SOCK_STREAM, socket.BTPROTO_RFCOMM)
+    sock.settimeout(15)
+    try:
+        sock.connect((address, CHANNEL))
+        time.sleep(0.3)
+        for frame in encode_phomemo.handshake_frames():
+            sock.sendall(frame)
+            time.sleep(0.05)
+            recv_some(sock, 32, 0.4)
+        time.sleep(0.2)
+        sock.sendall(job)
+        time.sleep(1.5)
+        recv_some(sock, 32, 1.0)
+    finally:
+        sock.close()
+
+
+def self_test() -> None:
+    phomemo_bt.self_test()
+    encode_phomemo.self_test()
+    empty = encode_phomemo.job_bytes(width_bytes=12, height=1)
+    assert empty.startswith(encode_phomemo.CMD_INIT)
+    assert encode_phomemo.CMD_GS_V0 in empty
+    assert b"\x1b\x64" not in empty
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = sys.argv if argv is None else argv
+    if len(args) == 1:
+        return discover()
+    if len(args) >= 2 and args[1] == "self-test":
+        self_test()
+        print("ok")
+        return 0
+    try:
+        address = phomemo_bt.parse_uri(os.environ.get("DEVICE_URI", ""))
+        job = read_job(args)
+        if not job:
+            raise RuntimeError("empty job")
+        log(f"RFCOMM {address} ch{CHANNEL} {len(job)} B")
+        send_job(address, job)
+    except (OSError, RuntimeError, ValueError) as exc:
+        log(str(exc))
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

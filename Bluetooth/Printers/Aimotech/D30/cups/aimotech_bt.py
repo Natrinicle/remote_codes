@@ -3,7 +3,8 @@
 
 Shared by the CUPS backend (root, mode 0700) and aimotech-setup-printer
 (lpadmin group). Match Print Master / Aimotech / Quin / Phomemo D30
-names. Never offer a Nelko P21 or a JBD/OGRPHY pack an ESC/POS URI.
+names. Never offer a Nelko P21, a Phomemo P12, or a JBD/OGRPHY pack an
+ESC/POS URI.
 """
 
 from __future__ import annotations
@@ -40,6 +41,7 @@ DENY_SUBSTR = (
     "ezink",
 )
 DENY_TOKENS = (
+    "p12",
     "p21",
     "p31",
     "p22",
@@ -293,6 +295,9 @@ def self_test() -> None:
     assert is_aimotech_name("Labelife D30")
     assert not is_aimotech_name("P21")
     assert not is_aimotech_name("Nelko P21")
+    assert not is_aimotech_name("P12")
+    assert not is_aimotech_name("Phomemo P12")
+    assert not is_aimotech_name("P12 PRO")
     assert not is_aimotech_name("ogrphy48100xxx")
     assert not is_aimotech_name("HeatGenie-S3")
     assert not is_aimotech_name("OnePlus 11 5G")

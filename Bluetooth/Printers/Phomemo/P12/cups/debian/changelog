@@ -1,0 +1,16 @@
+printer-driver-phomemo (0.3.7) unstable; urgency=low
+
+  * CUPS driver for Phomemo P12 / Print Master RFCOMM ESC/POS GS v 0.
+  * Handshake 1F 11 38/11/12/09/13 then ESC @ / GS v 0. No ESC d.
+  * img2Nv invert=false (top-left) after a 180° rotate.
+  * drv + PPD so lpinfo -m, GNOME, KDE, system-config-printer, and the
+    CUPS web UI list the printer.
+  * Backend discovers live BlueZ names (P12 / P12 PRO / FCC 2ASRB-12P
+    series; never d30/p21 or ogrphy/jbd). Last-seen cache
+    /var/cache/cups/phomemo.devices so Get-Devices still lists the
+    printer when it is off.
+  * phomemo-setup-printer for the lpadmin group. lp/lpr needs no root.
+    Description and printer-error-policy retry-job so the CUPS queue
+    stays in KDE System Settings → Printers.
+
+ -- remote_codes pack <remote-codes@example.com>  Thu, 27 Nov 2026 00:00:00 -0800

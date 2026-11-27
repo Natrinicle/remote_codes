@@ -1,6 +1,6 @@
 # Label print bridge
 
-Userspace print path for the three packed label printers. A Windows,
+Userspace print path for the four packed label printers. A Windows,
 Linux, or macOS computer that can see the printer over Bluetooth
 rasters the page and writes the recovered wire protocol. Phones on the
 same Wi‑Fi print through that computer.
@@ -17,11 +17,14 @@ the one that opens BLE or RFCOMM.
 | [NIIMBOT B1](../NIIMBOT/B1/) | BLE GATT `e7810a71` / `bef8d6c9` | `encode_niimbot.py` |
 | [Nelko P21](../Nelko/P21/) | RFCOMM ch1 TSPL2 (GATT `ff02` same bytes) | `encode_nelko.py` |
 | [Aimotech D30](../Aimotech/D30/) | Classic SPP `00001101` | `encode_aimotech.py` |
+| [Phomemo P12](../Phomemo/P12/) | Classic SPP `00001101` | `encode_phomemo.py` |
 
 Nelko P21 live SPP print is **confirmed** (RFCOMM ch1, 14×40 mm,
-DIRECTION 1,1, BITMAP mode 1, 0-bit black). NIIMBOT and Aimotech frames
-are still unproven on a live unit until someone runs `print` against a
-powered printer. Native CUPS for P21 is [Nelko/P21/cups](../Nelko/P21/cups/).
+DIRECTION 1,1, BITMAP mode 1, 0-bit black). NIIMBOT, Aimotech, and
+Phomemo P12 frames are still unproven on a live unit until someone
+runs `print` against a powered printer. Native CUPS: [Nelko/P21/cups](../Nelko/P21/cups/),
+[Aimotech/D30/cups](../Aimotech/D30/cups/),
+[Phomemo/P12/cups](../Phomemo/P12/cups/).
 
 ## What each OS actually uses
 
@@ -32,7 +35,7 @@ powered printer. Native CUPS for P21 is [Nelko/P21/cups](../Nelko/P21/cups/).
 | iPhone / iPad | Same Wi‑Fi. Safari to `http://PC:8631/` (photo upload), or AirPrint if the phone sees the Bonjour `_ipp._tcp` name. No Apple developer fee. |
 | Linux / macOS | Same `serve` process, or copy `cups/backend-labelbridge` to the CUPS backend directory. |
 
-Web Bluetooth in Chrome cannot open classic SPP (Aimotech) and is
+Web Bluetooth in Chrome cannot open classic SPP (Aimotech / Phomemo P12) and is
 blocked on plain `http://LAN` (not a secure context). The upload page
 avoids that: the phone never speaks Bluetooth.
 

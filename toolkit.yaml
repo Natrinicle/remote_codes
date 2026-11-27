@@ -1,5 +1,5 @@
 name: remote_codes
-version: "0.3.16"
+version: "0.3.18"
 description: >
   Flipper Zero IR library plus BLE, LAN, and USB serial protocol notes: pack
   layout, photo cleanup (including dense rear I/O cutouts and rembg BiRefNet
@@ -16,8 +16,11 @@ description: >
   rastertonelko); Aimotech D30 encode_aimotech.py GS v 0 on SPP 00001101
   (CUPS printer-driver-aimotech aimotech://dash-MAC + rastertoaimotech;
   Phomemo D30 unit photos FCC 2ASRB-D30C);
+  Phomemo P12 encode_phomemo.py GS v 0 on SPP 00001101 (P12Printer
+  handshake 1F11 38/11/12/09/13, no ESC d; CUPS printer-driver-phomemo
+  phomemo://dash-MAC + rastertophomemo);
   label-bridge
-  IPP/AirPrint client for those three), 5D HOLO F1
+  IPP/AirPrint client for those four), 5D HOLO F1
   encode_holofan.py Holofan HTTP :80 WS :9000 SoftAP 5D_
   (devices --list, dest-hex, geometry 116/520/6, curl recipes),
   EyeBond/SmartESS

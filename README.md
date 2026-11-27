@@ -39,6 +39,7 @@ those folders has its own README.
 | NIIMBOT B1 label printer | [Bluetooth/Printers/NIIMBOT/B1](Bluetooth/Printers/NIIMBOT/B1/) | `encode_niimbot.py` | BLE GATT `e7810a71` / `bef8d6c9`, `55 55` XOR |
 | Nelko P21 label printer | [Bluetooth/Printers/Nelko/P21](Bluetooth/Printers/Nelko/P21/) | `encode_nelko.py` | RFCOMM ch1 TSPL2 (GATT `ff02` same bytes); CUPS [printer-driver-nelko](Bluetooth/Printers/Nelko/P21/cups/) |
 | Aimotech D30 label printer | [Bluetooth/Printers/Aimotech/D30](Bluetooth/Printers/Aimotech/D30/) | `encode_aimotech.py` | Classic SPP `00001101`, ESC/POS `GS v 0`; CUPS [printer-driver-aimotech](Bluetooth/Printers/Aimotech/D30/cups/) |
+| Phomemo P12 label printer | [Bluetooth/Printers/Phomemo/P12](Bluetooth/Printers/Phomemo/P12/) | `encode_phomemo.py` | Classic SPP `00001101`, ESC/POS `GS v 0` (no `ESC d`); CUPS [printer-driver-phomemo](Bluetooth/Printers/Phomemo/P12/cups/) |
 | Label print bridge (Windows/Linux/phones) | [Bluetooth/Printers/label-bridge](Bluetooth/Printers/label-bridge/) | `labelbridge.py` | IPP/AirPrint + BLE/SPP client |
 
 ## Layout
@@ -64,6 +65,8 @@ Bluetooth/
   Printers/Nelko/P21/cups/
   Printers/Aimotech/D30/
   Printers/Aimotech/D30/cups/
+  Printers/Phomemo/P12/
+  Printers/Phomemo/P12/cups/
   Printers/label-bridge/
 Network/
   Displays/5D_HOLO/F1/
