@@ -16,7 +16,7 @@ the inverter answers QPIGS.
 | Smell | Family | Path |
 |-------|--------|------|
 | `hidraw`, Axpert, InfiniSolar, QPIGS / QPIRI / QMOD | Voltronic ASCII | [Inverters/Voltronic](Inverters/Voltronic/) |
-| CH340 `1a86:7523`, FC3 `@256` / `@528` / `@554` / `@E204` | SRNE Modbus RTU | [Inverters/SRNE](Inverters/SRNE/) |
+| CH340 `1a86:7523`, FC3 `@256` / `@528` / `@554` / `@E204` / LCD 04 `E01B` | SRNE Modbus RTU | [Inverters/SRNE](Inverters/SRNE/) |
 | EyeBond TCP 8899 / UDP 58899 / `set>server=` | SRNE inside EyeBond wrap | [Network/Inverters/EyeBond](../Network/Inverters/EyeBond/) |
 | Modbus fn 165 (`0xA5`) on UART | GoodWe UART | [Inverters/GoodWe](Inverters/GoodWe/) |
 | Modbus fn 165 (`0xA5`) on TCP | GoodWe TCP | [Network/Inverters/GoodWe](../Network/Inverters/GoodWe/) |

@@ -140,7 +140,10 @@ probed inverter. Do not treat that as PI17.
 
 SRNE FC6/16 writes are not mapped on this EyeBond path. Direct USB UART FC6
 is [Serial/Inverters/SRNE](../../../../Serial/Inverters/SRNE/) (print-only).
-Serial `SET` (PI17-style) is ignored on this dongle. No HTTP write surface.
+LCD 04/05 and the P05 battery cutoffs are inner RTU `e01b` / `e022` /
+`e00b`–`e00e` in that helper (`./encode_srne.py lcd`). E208 is AC output
+voltage, not LCD 04. Serial `SET` (PI17-style) is ignored on this dongle.
+No HTTP write surface.
 
 ## Integrations (same UDP/TCP)
 

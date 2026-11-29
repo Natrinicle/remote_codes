@@ -33,7 +33,7 @@ those folders has its own README.
 | Ogemray SmartConfig | [Network/WiFi_Provision/Ogemray](Network/WiFi_Provision/Ogemray/) | `encode_ogemray.py` | dest `239.i.b0.b1` UDP 7070 `multicastmsg` |
 | ESP-TOUCH (Espressif) | [Network/WiFi_Provision/ESP_TOUCH](Network/WiFi_Provision/ESP_TOUCH/) | `encode_esptouch.py` | GuideCode 515/514/513/512 UDP 7001 |
 | Weight Gurus WiFi scale 0396 | [Network/Scales/Greater_Goods/0396](Network/Scales/Greater_Goods/0396/) | product card | Greater Goods SKU 0396; shouts via Ogemray / ESP-TOUCH helpers |
-| SRNE hybrid USB UART | [Serial/Inverters/SRNE](Serial/Inverters/SRNE/) | `encode_srne.py` | Modbus RTU FC3/FC6, 9600 8N1 |
+| SRNE hybrid USB UART | [Serial/Inverters/SRNE](Serial/Inverters/SRNE/) | `encode_srne.py` | Modbus RTU FC3/FC6, LCD 04/05 `E01B`/`E022` |
 | Voltronic Axpert / InfiniSolar | [Serial/Inverters/Voltronic](Serial/Inverters/Voltronic/) | `encode_voltronic.py` | ASCII QPIGS HID or UART |
 | JBD / Xiaoxiang BMS | [Bluetooth/BMS/JBD](Bluetooth/BMS/JBD/) | `encode_jbd.py` | BLE GATT `FF00` / `FF01` / `FF02`, `DD A5` / `77` |
 | NIIMBOT B1 label printer | [Bluetooth/Printers/NIIMBOT/B1](Bluetooth/Printers/NIIMBOT/B1/) | `encode_niimbot.py` | BLE GATT `e7810a71` / `bef8d6c9`, `55 55` XOR |
